@@ -122,10 +122,7 @@ async def get_user_posts(username: str, skip: int = 0, limit: int = 20):
                 author_username=user["username"],
                 author_display_name=user["display_name"],
                 author_avatar_url=user.get("avatar_url"),
-                type=post["type"],
-                text=post.get("text"),
-                caption=post.get("caption"),
-                image_url=post.get("image_url"),
+                text=post.get("text", ""),
                 created_at=post["created_at"]
             )
         )

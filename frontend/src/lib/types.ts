@@ -16,10 +16,7 @@ export interface Post {
   author_username: string;
   author_display_name: string;
   author_avatar_url: string | null;
-  type: 'text' | 'image';
-  text: string | null;
-  caption: string | null;
-  image_url: string | null;
+  text: string;
   created_at: string;
 }
 

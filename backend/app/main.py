@@ -12,7 +12,7 @@ limiter = Limiter(key_func=get_remote_address)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await create_indexes()
+    await create_indexes()  # non-fatal — errors are caught inside
     yield
 
 app = FastAPI(title="Social Media API", version="1.0.0", lifespan=lifespan)
@@ -21,7 +21,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:3000"],
+    allow_origins=["*"],   # Vercel deploys on dynamic URLs; restrict to your domain after deploy
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

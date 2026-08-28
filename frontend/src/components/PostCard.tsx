@@ -50,25 +50,7 @@ export default function PostCard({ post, onDelete, currentUserId }: PostCardProp
           )}
         </div>
       </div>
-
-      <div className="mt-2">
-        {post.type === 'text' && (
-          <p className="text-gray-800 whitespace-pre-wrap">{post.text}</p>
-        )}
-        
-        {post.type === 'image' && post.image_url && (
-          <div>
-            <img 
-              src={post.image_url} 
-              alt="Post image" 
-              className="mt-2 w-full rounded-lg object-cover max-h-96" 
-            />
-            {post.caption && (
-              <p className="mt-2 text-gray-800 text-sm">{post.caption}</p>
-            )}
-          </div>
-        )}
-      </div>
+      <p className="text-gray-800 whitespace-pre-wrap">{post.text}</p>
     </div>
   );
 }

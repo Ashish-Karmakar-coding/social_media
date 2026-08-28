@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { api } from '@/lib/api';
-import { setToken, storeUser, AuthResponse } from '@/lib/auth';
+import { setToken, storeUser } from '@/lib/auth';
+import type { AuthResponse } from '@/lib/types';
 
 export default function SignupPage() {
   const router = useRouter();

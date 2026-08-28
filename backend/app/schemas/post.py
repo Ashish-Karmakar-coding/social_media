@@ -3,11 +3,7 @@ from typing import Optional
 from datetime import datetime
 
 class CreatePostRequest(BaseModel):
-    type: str  # "text" or "image"
-    text: Optional[str] = None
-    image_url: Optional[str] = None
-    cloudinary_public_id: Optional[str] = None
-    caption: Optional[str] = None
+    text: str  # text-only posts
 
 class PostResponse(BaseModel):
     id: str
@@ -15,8 +11,5 @@ class PostResponse(BaseModel):
     author_username: str
     author_display_name: str
     author_avatar_url: Optional[str] = None
-    type: str
-    text: Optional[str] = None
-    caption: Optional[str] = None
-    image_url: Optional[str] = None
+    text: str
     created_at: datetime
